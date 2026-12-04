@@ -5,7 +5,7 @@
 
 Landing page conceitual para uma cafeteria fictícia, criada com foco em identidade visual, UI e experiência do usuário.
 
-![Captura real da página inicial Entre Grãos](preview.jpg)
+![Captura real da página inicial Entre Grãos](assets/images/preview.jpg)
 
 </div>
 
@@ -19,26 +19,56 @@ Entre Grãos é uma experiência digital para uma cafeteria imaginária. A propo
 
 - Layout responsivo para desktop e celular
 - Hierarquia visual e chamadas para ação claras
-- Cardápio com filtros interativos por categoria
+- Cardápio com fotos e filtros interativos por categoria
+- Carrinho com ajuste de quantidades e subtotal ilustrativo
 - Navegação por seções e foco visível para teclado
 - Textos alternativos nas imagens e suporte a movimento reduzido
 
 ## Tecnologias
 
-HTML5, CSS3 e JavaScript puro, sem dependências externas.
+Next.js com App Router, React, TypeScript e CSS.
 
 ## Como executar
 
-Clone o repositório ou baixe seus arquivos e abra `index.html` no navegador. Mantenha as imagens na mesma pasta para que apareçam corretamente.
+Instale as dependências e inicie o servidor de desenvolvimento:
+
+```bash
+npm install
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000). Para gerar e executar a versão de produção, use `npm run build` e `npm start`. O `index.html` original continua no repositório como referência; a aplicação Next.js usa a rota definida em `app/page.tsx`.
 
 ## Estrutura
 
 ```text
-├── index.html        # Página, estilos e interações
-├── cafe-hero.jpg     # Imagem principal ilustrativa
-├── cafe-preparo.jpg  # Imagem ilustrativa do preparo
-├── preview.jpg       # Captura real da página
-└── README.md
+├── app/
+│   ├── layout.tsx          # Layout raiz, metadados e estilos globais
+│   ├── page.tsx            # Página inicial
+│   ├── menu-section.tsx    # Filtro interativo do cardápio
+│   ├── cart.tsx            # Carrinho compartilhado e acessível
+│   └── anchor-behavior.tsx # Rolagem e foco acessíveis para âncoras
+├── public/
+│   └── assets/images/      # Imagens servidas pelo Next.js
+├── assets/
+│   ├── css/
+│   │   └── style.css       # Estilos, variáveis e responsividade
+│   ├── js/
+│   │   └── main.js         # Script da versão estática original
+│   └── images/
+│       ├── cafe-hero.jpg   # Imagem principal ilustrativa
+│       ├── cafe-preparo.jpg # Imagem ilustrativa do preparo
+│       ├── Café Cold brew.webp
+│       ├── Café Filtrado do dia.webp
+│       ├── Café Latte gelado.webp
+│       ├── café da casa espresso.webp
+│       ├── Capuccino artesanal.webp
+│       └── Croissant amanteigado.webp
+│       └── preview.jpg     # Captura real da página
+├── index.html              # Versão estática original
+├── package.json            # Scripts e dependências
+├── README.md
+└── .gitignore
 ```
 
 ---
